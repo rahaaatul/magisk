@@ -52,6 +52,7 @@ dependencies {
     implementation(libs.compose.material3.adaptive.navigation.suite)
     implementation(libs.window.core)
     implementation(libs.material)
+    implementation(libs.webkit)
 
     // Navigation3
     implementation(libs.navigation3.runtime)
