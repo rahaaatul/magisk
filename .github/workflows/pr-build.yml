@@ -1,0 +1,59 @@
+name: PR Build
+
+on:
+  pull_request:
+    branches: [master]
+
+jobs:
+  build:
+    name: Build Magisk PR (${{ matrix.build-type }})
+    runs-on: ubuntu-24.04
+    env:
+      ondk_version: r30.2
+    strategy:
+      fail-fast: false
+      matrix:
+        build-type: [release, debug]
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+        with:
+          submodules: "recursive"
+
+      - name: Restore NDK cache
+        uses: actions/cache/restore@v5
+        if: ${{ github.event_name == 'pull_request' }}
+        with:
+          path: ${{ env.ANDROID_HOME }}/ndk/magisk
+          key: ndk-cache-${{ runner.os }}-${{ env.ondk_version }}
+          restore-keys: ndk-cache-${{ runner.os }}-
+
+      - name: Setup environment
+        uses: ./.github/actions/setup
+
+      - name: Save NDK cache
+        uses: actions/cache/save@v5
+        if: ${{ github.event_name != 'pull_request' }}
+        with:
+          path: ${{ env.ANDROID_HOME }}/ndk/magisk
+          key: ndk-cache-${{ runner.os }}-${{ env.ondk_version }}
+
+      - name: Build ${{ matrix.build-type }}
+        run: ./build.py -v${{ matrix.build-type == 'release' && 'r' || '' }} all
+
+      - name: Stop gradle daemon
+        run: ./app/gradlew --stop
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ github.sha }}-${{ matrix.build-type }}
+          path: out
+          compression-level: 9
+
+      - name: Upload mapping and native debug symbols
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ github.sha }}-${{ matrix.build-type }}-symbols
+          path: app/apk/build/outputs
+          compression-level: 9
