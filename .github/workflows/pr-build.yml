@@ -39,7 +39,7 @@ jobs:
           key: ndk-cache-${{ runner.os }}-${{ env.ondk_version }}
 
       - name: Build ${{ matrix.build-type }}
-        run: ./build.py -v${{ matrix.build-type == 'release' && 'r' || '' }} all
+        run: ./build.py -c .github/ci.prop -v${{ matrix.build-type == 'release' && 'r' || '' }} all
 
       - name: Stop gradle daemon
         run: ./app/gradlew --stop
