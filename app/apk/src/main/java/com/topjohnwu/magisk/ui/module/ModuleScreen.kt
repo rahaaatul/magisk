@@ -32,12 +32,14 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CloudUpload
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Web
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -288,6 +290,7 @@ private fun ModuleCard(
     val infoAlpha = if (!item.isRemoved && item.isEnabled && !item.showNotice) 1f else 0.5f
     val strikeThrough = if (item.isRemoved) TextDecoration.LineThrough else TextDecoration.None
     val colorScheme = MaterialTheme.colorScheme
+    val context = LocalContext.current
     var expanded by rememberSaveable(item.module.base.name) { mutableStateOf(false) }
     val hasDescription = item.module.description.isNotBlank()
 
@@ -398,6 +401,23 @@ private fun ModuleCard(
                                     Text(
                                         text = stringResource(CoreR.string.module_action),
                                         style = MaterialTheme.typography.labelLarge,
+                                    )
+                                }
+                            }
+                            if (item.module.hasWebUI) {
+                                FilledTonalIconButton(
+                                    onClick = dropUnlessResumed {
+                                        ModuleWebUIActivity.launch(
+                                            context,
+                                            item.module.base.name,
+                                            item.module.name,
+                                        )
+                                    },
+                                ) {
+                                    Icon(
+                                        modifier = Modifier.size(18.dp),
+                                        imageVector = Icons.Default.Web,
+                                        contentDescription = stringResource(CoreR.string.module_webui),
                                     )
                                 }
                             }

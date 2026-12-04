@@ -36,6 +36,7 @@ data class LocalModule(
     val isZygisk = zygiskFolder.exists()
     val zygiskUnloaded = zygiskFolder.getChildFile("unloaded").exists()
     val hasAction = base.getChildFile("action.sh").exists()
+    val hasWebUI = base.getChildFile("webroot").getChildFile("index.html").isFile
 
     var enable: Boolean
         get() = !disableFile.exists()

@@ -12,6 +12,7 @@ compose-ui = "1.12.1"
 compose-m3 = "1.4.0"
 navigation3 = "1.1.7"
 navigationevent = "1.1.2"
+webkit = "1.15.0"
 wire = "7.0.3"
 
 [libraries]
@@ -37,6 +38,7 @@ room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 collection-ktx = { module = "androidx.collection:collection-ktx", version = "1.6.0" }
 material = { module = "com.google.android.material:material", version = "1.14.0" }
+webkit = { module = "androidx.webkit:webkit", version.ref = "webkit" }
 jdk-libs = { module = "com.android.tools:desugar_jdk_libs_nio", version = "2.1.5" }
 test-runner = { module = "androidx.test:runner", version = "1.7.0" }
 test-rules = { module = "androidx.test:rules", version = "1.7.0" }

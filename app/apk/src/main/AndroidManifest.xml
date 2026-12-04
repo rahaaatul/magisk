@@ -4,6 +4,10 @@
 
     <application android:localeConfig="@xml/locale_config">
         <activity
+            android:name=".ui.module.ModuleWebUIActivity"
+            android:exported="false"
+            android:theme="@style/Main" />
+        <activity
             android:name=".ui.MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
